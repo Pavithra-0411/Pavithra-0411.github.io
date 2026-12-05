@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pavithra Cherukupally | M.Tech CS (JNTUH) • Software &amp; Machine Learning Portfolio</title>
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111114',
+            surfaceElevated: '#18181D',
+            champagne: '#F3E5AB',
+            champagneMuted: '#D4C28A',
+            cyanGlow: '#38BDF8',
+            violetGlow: '#A78BFA',
+            borderHairline: 'rgba(255, 255, 255, 0.08)',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Obsidian Styling & Subtle Noise Overlay */
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Noise Texture */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Interactive Cursor Spotlight */
+    #cursor-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.07) 0%,
+        rgba(167, 139, 250, 0.045) 35%,
+        rgba(243, 229, 171, 0.02) 60%,
+        transparent 75%
+      );
+      z-index: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Glassmorphic Card with 1px Hairline Border */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 24, 29, 0.72), rgba(14, 14, 18, 0.85));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(243, 229, 171, 0.28);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 24px rgba(56, 189, 248, 0.06);
+      transform: translateY(-3px);
+    }
+
+    /* Editorial Gradient Text */
+    .text-gradient-editorial {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3E5AB 52%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-accent {
+      background: linear-gradient(90deg, #F3E5AB 0%, #38BDF8 50%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Print Styling for Executive CV Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable-area,
+      #cv-printable-area * {
+        visibility: visible;
+      }
+      #cv-printable-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #cv-printable-area .print-dark-text {
+        color: #111827 !important;
+      }
+      #cv-printable-area .print-muted-text {
+        color: #4B5563 !important;
+      }
+      #cv-printable-area .print-border {
+        border-color: #E5E7EB !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne/25 selection:text-champagne">
+
+  <!-- Ambient Noise Texture & Interactive Cursor Spotlight -->
+  <div class="noise-overlay"></div>
+  <div id="cursor-spotlight" class="hidden md:block"></div>
+
+  <!-- Top Navigation Bar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Monogram & Name -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-champagne/20 via-cyanGlow/15 to-violetGlow/20 border border-white/15 flex items-center justify-center font-mono text-xs font-semibold text-champagne group-hover:border-champagne/50 transition-colors">
+          PC
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-champagne transition-colors">
+            Pavithra Cherukupally
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            M.Tech CS • JNTUH
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1.5 backdrop-blur-md">
+        <a href="#research" data-nav="research" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-all">
+          Projects &amp; Research
+        </a>
+        <a href="#arsenal" data-nav="arsenal" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-all">
+          Technical Arsenal
+        </a>
+        <a href="#credentials" data-nav="credentials" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-all">
+          Education &amp; Credentials
+        </a>
+        <a href="#contact" data-nav="contact" class="nav-link px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-all">
+          Connect
+        </a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="openResumeModal()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-champagne/10 text-champagne border border-champagne/25 hover:bg-champagne/20 hover:border-champagne/50 transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Executive CV</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          class="md:hidden p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-1.5">
+      <a href="#research" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-champagne">Projects &amp; Research</a>
+      <a href="#arsenal" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-champagne">Technical Arsenal</a>
+      <a href="#credentials" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-champagne">Education &amp; Credentials</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm text-zinc-300 hover:bg-white/5 hover:text-champagne">Recruiter Connect</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         1. HERO SECTION
+    ========================================================== -->
+    <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
+      <!-- Subtle Architectural Grid & Ambient Orbs -->
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-gradient-to-r from-cyanGlow/10 via-violetGlow/10 to-champagne/10 blur-[110px] rounded-full"></div>
+        <div
+          class="absolute inset-0 opacity-[0.14]"
+          style="background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%); -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);"
+        ></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-4xl">
+          <!-- Status & Pronouns Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-7 backdrop-blur-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span class="font-mono text-xs text-zinc-300 tracking-wide">
+              Open to Software Engineering, Machine Learning &amp; Data-Driven Roles
+            </span>
+            <span class="text-zinc-600 hidden sm:inline">•</span>
+            <span class="font-mono text-[11px] text-champagne">she/her</span>
+          </div>
+
+          <!-- Eyebrow Identity -->
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-champagne mb-3">
+            Pavithra Cherukupally — M.Tech Computer Science • JNTUH
+          </p>
+
+          <!-- Editorial Serif Headline -->
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.35rem] leading-[1.06] tracking-tight text-white mb-6">
+            Building <span class="italic text-gradient-editorial">Data-Driven Software</span>, Secure Systems &amp; Predictive Intelligence.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg lg:text-xl text-zinc-400 leading-relaxed max-w-3xl mb-10 font-light">
+            M.Tech Computer Science student at <span class="text-zinc-200 font-medium">Jawaharlal Nehru Technological University Hyderabad (JNTUH)</span> and Software Developer passionate about <span class="text-zinc-200">data-driven solutions</span>, <span class="text-zinc-200">cybersecurity</span>, <span class="text-zinc-200">full-stack engineering</span>, and <span class="text-zinc-200">machine learning</span>.
+          </p>
+
+          <!-- Primary CTAs & Social Profiles -->
+          <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-14">
+            <a
+              href="#research"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-zinc-100 text-obsidian hover:bg-champagne transition-all shadow-lg shadow-white/5"
+            >
+              <span>Explore Projects &amp; Research</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <button
+              onclick="openResumeModal()"
+              class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-mono text-champagne bg-champagne/[0.08] border border-champagne/25 hover:bg-champagne/[0.15] transition-all cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Executive CV</span>
+            </button>
+
+            <a
+              href="https://github.com/Pavithra-0411"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs font-mono bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-cyanGlow/40 hover:text-white transition-all"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/pavithra-cherukupally-4946462b2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-xs font-mono bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-violetGlow/40 hover:text-white transition-all"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+
+          <!-- Verified Academic & Milestone Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-white/[0.08]">
+            <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Postgraduate</p>
+              <p class="text-sm sm:text-base font-semibold text-zinc-100">M.Tech CS • JNTUH</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-1">B.Tech IT CGPA</p>
+              <p class="text-sm sm:text-base font-semibold text-champagne">8.80 / 10.0</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Cybersecurity</p>
+              <p class="text-sm sm:text-base font-semibold text-cyanGlow">Top 1 • PALS-CTF</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Published Fiction</p>
+              <p class="text-sm sm:text-base font-semibold text-zinc-100">1.4L+ Reads • Pratilipi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. SELECTED PROJECTS & GRADUATE RESEARCH
+    ========================================================== -->
+    <section id="research" class="py-20 sm:py-28 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Interactive Category Filter -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyanGlow block mb-2.5">
+              01 / Selected Projects &amp; Research
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white tracking-tight">
+              Applied Machine Learning, <span class="italic text-champagne">Security &amp; Full-Stack</span>
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by domain">
+            <button
+              data-filter="all"
+              class="filter-btn active px-4 py-2 rounded-xl font-mono text-xs font-medium transition-all cursor-pointer bg-champagne text-obsidian border border-champagne"
+            >
+              All (4)
+            </button>
+            <button
+              data-filter="ml-research"
+              class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-medium transition-all cursor-pointer bg-white/[0.04] text-zinc-400 border border-white/10 hover:text-white"
+            >
+              Machine Learning &amp; Research
+            </button>
+            <button
+              data-filter="security-fullstack"
+              class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-medium transition-all cursor-pointer bg-white/[0.04] text-zinc-400 border border-white/10 hover:text-white"
+            >
+              Security &amp; Full-Stack
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Populated via JS for smooth filtering & detail inspection) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TECHNICAL ARSENAL (STRICTLY FROM RESUME)
+    ========================================================== -->
+    <section id="arsenal" class="py-20 sm:py-28 border-t border-white/[0.06] bg-white/[0.01]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-violetGlow block mb-2.5">
+            02 / Technical Arsenal
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-white tracking-tight mb-4">
+            Core Programming, <span class="italic text-champagne">Frameworks &amp; Technologies</span>
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Grounded in strong programming fundamentals across C, C++, Python, Java, and JavaScript, paired with full-stack web engineering and machine learning workflows.
+          </p>
+        </div>
+
+        <!-- 3-Pillar Structured Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Pillar 1: Programming Languages -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-champagne">Pillar 01</span>
+                <h3 class="text-xl font-semibold text-white mt-1">Programming Languages</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-champagne/10 border border-champagne/20 flex items-center justify-center text-champagne">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
+              Multi-paradigm proficiency spanning systems programming, object-oriented design, data analysis, and modern web scripting.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-champagne/40 transition-colors">Python</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-champagne/40 transition-colors">C++</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-champagne/40 transition-colors">C</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-champagne/40 transition-colors">Java</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-champagne/40 transition-colors">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Frameworks & AI -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow">Pillar 02</span>
+                <h3 class="text-xl font-semibold text-white mt-1">Frameworks &amp; AI</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-cyanGlow/10 border border-cyanGlow/20 flex items-center justify-center text-cyanGlow">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
+              Building scalable server-side applications with Node.js and developing predictive &amp; decentralized machine learning models.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-cyanGlow/40 transition-colors">Node.js</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-cyanGlow/40 transition-colors">Machine Learning</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-cyanGlow/40 transition-colors">Federated Learning</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-cyanGlow/40 transition-colors">HTML / CSS</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Databases & Productivity -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-violetGlow">Pillar 03</span>
+                <h3 class="text-xl font-semibold text-white mt-1">Databases &amp; Tools</h3>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-violetGlow/10 border border-violetGlow/20 flex items-center justify-center text-violetGlow">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
+              Structured and document-oriented data modeling alongside enterprise documentation and analytical reporting tools.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-violetGlow/40 transition-colors">MySQL</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-violetGlow/40 transition-colors">MongoDB</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-violetGlow/40 transition-colors">MS Excel</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-violetGlow/40 transition-colors">MS Word</span>
+              <span class="px-3 py-1.5 rounded-xl font-mono text-xs bg-white/[0.04] text-zinc-200 border border-white/10 hover:border-violetGlow/40 transition-colors">PowerPoint</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. EDUCATION, CERTIFICATIONS & ACCOMPLISHMENTS
+    ========================================================== -->
+    <section id="credentials" class="py-20 sm:py-28 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-champagne block mb-2.5">
+            03 / Academic Journey, Certifications &amp; Impact
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-white tracking-tight mb-4">
+            Education, Verified Credentials &amp; <span class="italic text-gradient-accent">Accomplishments</span>
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Consistent academic excellence from secondary schooling to postgraduate Computer Science at JNTUH, complemented by NPTEL &amp; CISCO certifications, competitive cybersecurity, and campus leadership.
+          </p>
+        </div>
+
+        <!-- Education Timeline (4 Milestones) -->
+        <div class="mb-14 reveal">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-5 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-champagne"></span>
+            Education Timeline
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- M.Tech -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between border-champagne/25">
+              <div>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-champagne/15 text-champagne border border-champagne/25">
+                  2025 – Present
+                </span>
+                <h4 class="text-base font-semibold text-white mt-3">
+                  M.Tech in Computer Science
+                </h4>
+                <p class="text-xs text-zinc-400 mt-1">
+                  Jawaharlal Nehru Technological University Hyderabad (JNTUH)
+                </p>
+              </div>
+              <p class="font-mono text-xs text-champagne mt-4 pt-3 border-t border-white/[0.07]">
+                Postgraduate Research Track
+              </p>
+            </div>
+
+            <!-- B.Tech -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyanGlow/10 text-cyanGlow border border-cyanGlow/20">
+                  2021 – 2025
+                </span>
+                <h4 class="text-base font-semibold text-white mt-3">
+                  B.Tech in Information Technology
+                </h4>
+                <p class="text-xs text-zinc-400 mt-1">
+                  ACE Engineering College, Ghatkesar
+                </p>
+              </div>
+              <p class="font-mono text-xs text-cyanGlow mt-4 pt-3 border-t border-white/[0.07]">
+                CGPA: 8.80
+              </p>
+            </div>
+
+            <!-- Intermediate -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-violetGlow/10 text-violetGlow border border-violetGlow/20">
+                  2019 – 2021
+                </span>
+                <h4 class="text-base font-semibold text-white mt-3">
+                  Intermediate (Class XII)
+                </h4>
+                <p class="text-xs text-zinc-400 mt-1">
+                  Sri Chaithanya Junior Kalasala, Hyderabad
+                </p>
+              </div>
+              <p class="font-mono text-xs text-violetGlow mt-4 pt-3 border-t border-white/[0.07]">
+                Aggregate: 97.8%
+              </p>
+            </div>
+
+            <!-- SSC -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+                  2018 – 2019
+                </span>
+                <h4 class="text-base font-semibold text-white mt-3">
+                  Secondary School (SSC)
+                </h4>
+                <p class="text-xs text-zinc-400 mt-1">
+                  Keshava Reddy School, Mahabubnagar
+                </p>
+              </div>
+              <p class="font-mono text-xs text-emerald-400 mt-4 pt-3 border-t border-white/[0.07]">
+                GPA: 9.7
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Columns: Accomplishments & Literary Leadership (7 cols) + Verified Certifications (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+          <!-- Left Column: Achievements, Leadership & Literary Contributions (7 cols) -->
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
+              Achievements, Campus Involvement &amp; Literary Work
+            </h3>
+
+            <!-- Achievement 1: PALS-CTF -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyanGlow/10 text-cyanGlow border border-cyanGlow/20">
+                  Cybersecurity Competition
+                </span>
+                <span class="font-mono text-xs text-champagne">Top 1 in College • 50+ Teams</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-semibold text-white">
+                PALS-CTF Challenge — IIT Madras
+              </h4>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                Competed in a national-level Capture The Flag cybersecurity challenge featuring 50+ teams; ranked Top 1 within the college through cryptography, web exploitation, and analytical problem-solving.
+              </p>
+            </div>
+
+            <!-- Achievement 2: Ephemera Literary Club, JNTUH -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-champagne/10 text-champagne border border-champagne/20">
+                  Campus Literary Society
+                </span>
+                <span class="font-mono text-xs text-zinc-400">JNTUH • Active Member</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-semibold text-white">
+                Ephemera Literary Club — JNTUH
+              </h4>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                Active member of Ephemera, the official literary club at Jawaharlal Nehru Technological University Hyderabad, contributing to creative writing, editorial storytelling, and campus literary events.
+              </p>
+            </div>
+
+            <!-- Achievement 3: Freelance Writer, Pratilipi -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-violetGlow/10 text-violetGlow border border-violetGlow/20">
+                  Published Author &amp; Content Strategy
+                </span>
+                <span class="font-mono text-xs text-champagne">1.4 Lakh+ Reads • 5% Engagement</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-semibold text-white">
+                Freelance Writer — Pratilipi
+              </h4>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                Authored and published 3+ long-form novels garnering over 1.4 lakh+ (140,000+) total reads, sustaining an average engagement rate of 5% per story (exceeding platform averages) through consistent delivery and reader interaction.
+              </p>
+            </div>
+
+            <!-- Achievement 4: College Job Fair Operations -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+                  Operations &amp; Data Integrity
+                </span>
+                <span class="font-mono text-xs text-zinc-400">400+ Records • 100% Accuracy</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-semibold text-white">
+                College Job Fair — Data Management &amp; Logistics
+              </h4>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                Managed and processed records for 400+ attendees with 100% data accuracy, coordinating event logistics and real-time database updates under tight operational timelines.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Verified Certifications (5 cols) -->
+          <div class="lg:col-span-5">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-violetGlow"></span>
+              Verified Certifications
+            </h3>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-7">
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3 pb-4 border-b border-white/[0.06]">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-zinc-100">The Joy of Computing using Python (Elite + Silver)</p>
+                    <p class="font-mono text-[11px] text-champagne mt-0.5">NPTEL • IIT Madras</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3 pb-4 border-b border-white/[0.06]">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-cyanGlow shrink-0"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-zinc-100">Problem Solving Through Programming in C (Elite)</p>
+                    <p class="font-mono text-[11px] text-cyanGlow mt-0.5">NPTEL • IIT Kharagpur</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3 pb-4 border-b border-white/[0.06]">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-violetGlow shrink-0"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-zinc-100">PCAP: Programming Essentials in Python</p>
+                    <p class="font-mono text-[11px] text-zinc-400 mt-0.5">CISCO Networking Academy</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3 pb-4 border-b border-white/[0.06]">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-violetGlow shrink-0"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-zinc-100">CLA: Programming Essentials in C</p>
+                    <p class="font-mono text-[11px] text-zinc-400 mt-0.5">CISCO Networking Academy</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                  <div>
+                    <p class="text-sm font-semibold text-zinc-100">Business English Certificate (BEC)</p>
+                    <p class="font-mono text-[11px] text-emerald-400 mt-0.5">Cambridge Assessment English</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INTERACTIVE CONTACT & RECRUITER CONNECT SECTION
+    ========================================================== -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-white/[0.06] bg-gradient-to-b from-transparent to-surface/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+          <!-- Left Info & Quick Actions -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-cyanGlow block">
+              04 / Recruiter &amp; Research Connect
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white tracking-tight leading-tight">
+              Let’s Build <span class="italic text-champagne">Impactful Software</span> Together.
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Eager to contribute to impactful engineering teams in fast-paced environments—spanning <span class="text-zinc-200">Software Development</span>, <span class="text-zinc-200">Machine Learning</span>, <span class="text-zinc-200">Cybersecurity</span>, and <span class="text-zinc-200">Data-Driven Applications</span>.
+            </p>
+
+            <!-- Direct Email & Links Cards -->
+            <div class="space-y-3 pt-2">
+              <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Direct Email</p>
+                  <p id="email-display" class="text-sm font-mono text-zinc-200 truncate">
+                    writetoc.pavithra@gmail.com
+                  </p>
+                </div>
+                <button
+                  onclick="copyEmail()"
+                  id="copy-email-btn"
+                  class="shrink-0 px-3.5 py-2 rounded-xl font-mono text-xs bg-white/[0.06] text-champagne border border-white/10 hover:border-champagne/40 hover:bg-champagne/10 transition-all cursor-pointer"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Location &amp; Timezone</p>
+                  <p class="text-sm text-zinc-200 font-mono">Hyderabad, India</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+                  IST
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <a
+                  href="https://github.com/Pavithra-0411"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="glass-card rounded-2xl p-3.5 flex items-center justify-between text-xs font-mono text-zinc-200 hover:text-champagne"
+                >
+                  <span>github.com/Pavithra-0411</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/pavithra-cherukupally-4946462b2/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="glass-card rounded-2xl p-3.5 flex items-center justify-between text-xs font-mono text-zinc-200 hover:text-cyanGlow"
+                >
+                  <span>LinkedIn Profile</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Open Executive CV Button -->
+            <div class="pt-2">
+              <button
+                onclick="openResumeModal()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-semibold bg-champagne text-obsidian hover:bg-white transition-all cursor-pointer shadow-lg shadow-champagne/10"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Inspect &amp; Print One-Page Executive CV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+                <div>
+                  <h3 class="text-lg font-semibold text-white">Send a Direct Message</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">Instant validation &amp; formatted mail dispatch</p>
+                </div>
+                <span class="font-mono text-[11px] text-champagne">Response &lt; 24h</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block font-mono text-xs text-zinc-400 mb-1.5">Your Name *</label>
+                  <input
+                    type="text"
+                    id="sender-name"
+                    name="name"
+                    required
+                    placeholder="e.g., Ananya Sharma"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-champagne/60 transition-colors"
+                  />
+                  <p id="error-name" class="hidden font-mono text-[11px] text-rose-400 mt-1">Please enter your name.</p>
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block font-mono text-xs text-zinc-400 mb-1.5">Work Email *</label>
+                  <input
+                    type="email"
+                    id="sender-email"
+                    name="email"
+                    required
+                    placeholder="ananya@company.com"
+                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-champagne/60 transition-colors"
+                  />
+                  <p id="error-email" class="hidden font-mono text-[11px] text-rose-400 mt-1">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="inquiry-type" class="block font-mono text-xs text-zinc-400 mb-1.5">Opportunity / Topic</label>
+                <select
+                  id="inquiry-type"
+                  name="topic"
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-zinc-200 focus:outline-none focus:border-champagne/60 transition-colors"
+                >
+                  <option value="Software Development Engineering Role">Software Development Engineering Role</option>
+                  <option value="Machine Learning & Data-Driven Role">Machine Learning &amp; Data-Driven Role</option>
+                  <option value="Research Collaboration (Federated Learning / Wildfire ML)">Research Collaboration (Federated Learning / Wildfire ML)</option>
+                  <option value="General Professional Connect">General Professional Connect</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block font-mono text-xs text-zinc-400 mb-1.5">Message *</label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Share role details, team focus, or research inquiry..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-champagne/60 transition-colors resize-none"
+                ></textarea>
+                <p id="error-message" class="hidden font-mono text-[11px] text-rose-400 mt-1">Please write a short message (at least 10 characters).</p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-champagne to-amber-200 text-obsidian hover:opacity-95 transition-all cursor-pointer"
+                >
+                  <span>Compose &amp; Dispatch Message</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+                <span class="font-mono text-[11px] text-zinc-500">Opens pre-filled mail client &amp; logs confirmation</span>
+              </div>
+
+              <!-- Confirmation Banner -->
+              <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] py-10 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs text-champagne font-semibold">PC</span>
+        <span class="text-zinc-600">•</span>
+        <p class="text-xs text-zinc-400">
+          Pavithra Cherukupally — M.Tech Computer Science, JNTUH Hyderabad
+        </p>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-xs text-zinc-500">
+        <a href="#hero" class="hover:text-champagne transition-colors">Top</a>
+        <a href="#research" class="hover:text-champagne transition-colors">Projects</a>
+        <a href="#credentials" class="hover:text-champagne transition-colors">Credentials</a>
+        <button onclick="openResumeModal()" class="hover:text-champagne transition-colors cursor-pointer">Executive CV</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: PROJECT TECHNICAL ARCHITECTURE DEEP-DIVE
+  ========================================================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="project-modal-title"
+  >
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative border border-white/15 max-h-[90vh] overflow-y-auto">
+      <button
+        onclick="closeProjectModal()"
+        aria-label="Close project details"
+        class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="project-modal-content">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ONE-PAGE EXECUTIVE CV / PITCH CARD (PRINT-READY)
+  ========================================================== -->
+  <div
+    id="resume-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resume-modal-title"
+  >
+    <div class="bg-surface border border-white/15 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Modal Top Toolbar -->
+      <div class="no-print px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-obsidian/90">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-champagne"></span>
+          <h3 id="resume-modal-title" class="font-mono text-xs uppercase tracking-wider text-zinc-200">
+            Executive Curriculum Vitae • Print / PDF Ready
+          </h3>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-champagne text-obsidian hover:bg-white transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button
+            onclick="closeResumeModal()"
+            aria-label="Close Executive CV"
+            class="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Executive CV Sheet -->
+      <div id="cv-printable-area" class="p-6 sm:p-10 overflow-y-auto space-y-6 text-zinc-200">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/10 print-border">
+          <div>
+            <h2 class="font-serif text-3xl sm:text-4xl text-white print-dark-text">Pavithra Cherukupally</h2>
+            <p class="text-sm text-champagne print-dark-text font-medium mt-1">
+              M.Tech in Computer Science • Jawaharlal Nehru Technological University Hyderabad (JNTUH)
+            </p>
+          </div>
+          <div class="font-mono text-xs text-zinc-400 print-muted-text sm:text-right space-y-0.5">
+            <p>Hyderabad, India</p>
+            <p>writetoc.pavithra@gmail.com</p>
+            <p>github.com/Pavithra-0411 • LinkedIn: Pavithra Cherukupally</p>
+          </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div>
+          <h4 class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow print-dark-text mb-1.5">Career Objective &amp; Profile</h4>
+          <p class="text-xs sm:text-sm text-zinc-300 print-muted-text leading-relaxed">
+            M.Tech Computer Science student at JNTUH and IT graduate (CGPA 8.80) passionate about software development, machine learning, cybersecurity, and data-driven solutions. Experienced in building real-world applications spanning hybrid cryptographic image steganography, full-stack e-learning systems, trust-aware federated learning research, and wildfire spread prediction.
+          </p>
+        </div>
+
+        <!-- Two-Column Projects & Credentials -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-champagne print-dark-text mb-2">Projects &amp; Graduate Research</h4>
+            <ul class="space-y-2.5 text-xs text-zinc-300 print-muted-text">
+              <li><strong class="text-white print-dark-text">Wildfire Spread Prediction (Ongoing):</strong> Data-driven ML pipeline forecasting wildfire propagation dynamics and spatial risk patterns using environmental and meteorological variables.</li>
+              <li><strong class="text-white print-dark-text">Trust-Aware Federated Learning (M.Tech Research):</strong> Investigating trust-aware client selection mechanisms to safeguard collaborative model aggregation against unreliable or malicious nodes.</li>
+              <li><strong class="text-white print-dark-text">Hybrid Cryptographic Steganography:</strong> Combined symmetric/asymmetric encryption with image steganography; 100% decryption across 50+ samples and &gt;90% plaintext exposure risk reduction.</li>
+              <li><strong class="text-white print-dark-text">Academix E-Learning Platform:</strong> Full-stack Node.js &amp; MongoDB platform with goal tracking and dashboards; improved completion rates by 30% and user retention by &gt;40%.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-mono text-[11px] uppercase tracking-widest text-champagne print-dark-text mb-2">Education</h4>
+              <ul class="space-y-1 text-xs text-zinc-300 print-muted-text">
+                <li>• <strong class="text-white print-dark-text">JNTUH:</strong> M.Tech in Computer Science (2025 – Present)</li>
+                <li>• <strong class="text-white print-dark-text">ACE Engineering College:</strong> B.Tech IT, CGPA 8.80 (2021 – 2025)</li>
+                <li>• <strong class="text-white print-dark-text">Sri Chaithanya Junior Kalasala:</strong> Intermediate, 97.8% (2019 – 2021)</li>
+                <li>• <strong class="text-white print-dark-text">Keshava Reddy School:</strong> SSC, 9.7 GPA (2018 – 2019)</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-mono text-[11px] uppercase tracking-widest text-champagne print-dark-text mb-2">Technical Skills</h4>
+              <p class="text-xs text-zinc-300 print-muted-text leading-relaxed">
+                <strong class="text-white print-dark-text">Languages:</strong> C, C++, Python, Java, JavaScript<br />
+                <strong class="text-white print-dark-text">Frameworks &amp; AI:</strong> Node.js, Machine Learning, HTML/CSS<br />
+                <strong class="text-white print-dark-text">Databases &amp; Tools:</strong> MySQL, MongoDB, MS Word, MS Excel, PowerPoint
+              </p>
+            </div>
+
+            <div>
+              <h4 class="font-mono text-[11px] uppercase tracking-widest text-champagne print-dark-text mb-2">Certifications &amp; Accomplishments</h4>
+              <ul class="space-y-1 text-xs text-zinc-300 print-muted-text">
+                <li>• NPTEL: Joy of Computing using Python (Elite + Silver, IIT Madras) &amp; Problem Solving in C (Elite, IIT Kharagpur)</li>
+                <li>• CISCO: PCAP (Python) &amp; CLA (C) | Cambridge Business English</li>
+                <li>• PALS-CTF Challenge (IIT Madras): Top 1 in college among 50+ teams</li>
+                <li>• Ephemera Literary Club (JNTUH) &amp; Freelance Writer on Pratilipi (3+ novels, 1.4L+ reads)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none px-4 py-3 rounded-2xl bg-surfaceElevated border border-champagne/40 text-xs font-mono text-champagne shadow-2xl"
+  >
+    Copied to clipboard!
+  </div>
+
+  <!-- Interactive Application Script -->
+  <script>
+    // =========================================================
+    // 1. VERIFIED PORTFOLIO DATA (RESUME + USER NOTES)
+    // =========================================================
+    const PROJECTS_DATA = [
+      {
+        id: 'wildfire-spread-prediction',
+        title: 'Wildfire Spread Prediction',
+        category: 'ml-research',
+        categoryLabel: 'Machine Learning & Research',
+        accent: 'champagne',
+        status: 'Ongoing Predictive Modeling Project',
+        summary:
+          'Data-driven machine learning pipeline for forecasting wildfire propagation dynamics and spatial risk patterns using environmental and meteorological variables.',
+        architecture:
+          'Ingests multi-factor meteorological parameters (wind speed, temperature, relative humidity, precipitation) alongside terrain and vegetation indices to train supervised spatial-temporal forecasting models capable of estimating fire spread trajectories and high-risk zones.',
+        impact: [
+          'Models complex non-linear interactions between weather dynamics and fire propagation',
+          'Generates early spatial risk indicators to support proactive mitigation planning',
+          'Designed with modular feature engineering and cross-validated evaluation pipelines'
+        ],
+        tags: ['Python', 'Machine Learning', 'Predictive Modeling', 'Data Science'],
+        featured: true
+      },
+      {
+        id: 'trust-aware-fl',
+        title: 'Trust-Aware Federated Learning',
+        category: 'ml-research',
+        categoryLabel: 'Machine Learning & Research',
+        accent: 'cyanGlow',
+        status: 'M.Tech Research Topic • JNTUH',
+        summary:
+          'Investigating trust-aware client selection mechanisms in decentralized federated learning systems to safeguard collaborative model aggregation against unreliable or malicious participants.',
+        architecture:
+          'Evaluates client update reliability and behavioral consistency across training rounds before global model aggregation, prioritizing trustworthy contributors while preserving data privacy on local nodes.',
+        impact: [
+          'Protects shared global models from degraded or adversarial client updates',
+          'Improves aggregation stability across decentralized training participants',
+          'Preserves strict client data locality without centralizing raw datasets'
+        ],
+        tags: ['Federated Learning', 'Python', 'Machine Learning', 'Trust Models'],
+        featured: false
+      },
+      {
+        id: 'hybrid-crypto-steganography',
+        title: 'Hybrid Cryptographic Algorithm for Secure Sharing of Textual Content Using Pictorial Content',
+        category: 'security-fullstack',
+        categoryLabel: 'Security & Full-Stack',
+        accent: 'violetGlow',
+        status: 'Information Security Engineering',
+        summary:
+          'Developed a hybrid encryption system combining symmetric and asymmetric cryptography with image steganography for covert, high-assurance textual communication.',
+        architecture:
+          'Encrypts sensitive plaintext payloads using a dual-layer symmetric + asymmetric cryptographic pipeline, then embeds the resulting ciphertext into cover images via pixel-level steganographic encoding to conceal transmission.',
+        impact: [
+          'Achieved 100% successful decryption rate across 50+ encrypted image samples',
+          'Reduced risk of plaintext exposure by over 90% compared to encryption-only systems',
+          'Engineered for secure messaging and digital content protection in privacy-sensitive settings'
+        ],
+        tags: ['Cryptography', 'Steganography', 'Python', 'Information Security'],
+        featured: false
+      },
+      {
+        id: 'academix-platform',
+        title: 'Academix — Full-Stack E-Learning Platform',
+        category: 'security-fullstack',
+        categoryLabel: 'Security & Full-Stack',
+        accent: 'champagne',
+        status: 'Full-Stack Web Application',
+        summary:
+          'Built a full-stack e-learning platform supporting goal-based learning with topic-wise content, personal notes, dynamic to-do lists, and interactive progress dashboards.',
+        architecture:
+          'Structured with a modular Node.js backend, MongoDB document persistence for user milestones/notes, and a responsive HTML/CSS/JavaScript frontend delivering real-time completion analytics.',
+        impact: [
+          'Drove a 30% improvement in content completion rates during beta testing',
+          'Boosted user accountability and retention by over 40% via progress dashboards',
+          'Integrated structured curricula with personalized task and note management'
+        ],
+        tags: ['Node.js', 'MongoDB', 'JavaScript', 'HTML/CSS'],
+        featured: false
+      }
+    ];
+
+    // =========================================================
+    // 2. RENDER PROJECTS & HANDLE FILTERING
+    // =========================================================
+    const projectsGrid = document.getElementById('projects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'all') {
+      const filtered =
+        filter === 'all'
+          ? PROJECTS_DATA
+          : PROJECTS_DATA.filter((item) => item.category === filter);
+
+      projectsGrid.innerHTML = filtered
+        .map((project) => {
+          const badgeColor =
+            project.accent === 'champagne'
+              ? 'text-champagne bg-champagne/10 border-champagne/25'
+              : project.accent === 'cyanGlow'
+              ? 'text-cyanGlow bg-cyanGlow/10 border-cyanGlow/25'
+              : 'text-violetGlow bg-violetGlow/10 border-violetGlow/25';
+
+          return `
+            <article class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span class="font-mono text-[11px] px-3 py-1 rounded-full border ${badgeColor}">
+                    ${project.categoryLabel}
+                  </span>
+                  <span class="font-mono text-xs text-zinc-500">
+                    ${project.status}
+                  </span>
+                </div>
+
+                <h3 class="font-serif text-2xl sm:text-3xl text-white tracking-tight mb-3">
+                  ${project.title}
+                </h3>
+
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-6">
+                  ${project.summary}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-1.5">
+                  ${project.tags
+                    .map(
+                      (tag) =>
+                        `<span class="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-white/[0.04] text-zinc-300 border border-white/[0.07]">${tag}</span>`
+                    )
+                    .join('')}
+                </div>
+
+                <button
+                  onclick="openProjectModal('${project.id}')"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs text-champagne hover:text-white transition-colors cursor-pointer shrink-0"
+                >
+                  <span>Architecture Brief</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-champagne', 'text-obsidian', 'border-champagne');
+          b.classList.add('bg-white/[0.04]', 'text-zinc-400', 'border-white/10');
+        });
+        btn.classList.add('active', 'bg-champagne', 'text-obsidian', 'border-champagne');
+        btn.classList.remove('bg-white/[0.04]', 'text-zinc-400', 'border-white/10');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Initial render of projects
+    renderProjects('all');
+
+    // =========================================================
+    // 3. PROJECT ARCHITECTURE MODAL CONTROLS
+    // =========================================================
+    const projectModal = document.getElementById('project-modal');
+    const projectModalContent = document.getElementById('project-modal-content');
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS_DATA.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const badgeColor =
+        project.accent === 'champagne'
+          ? 'text-champagne bg-champagne/10 border-champagne/25'
+          : project.accent === 'cyanGlow'
+          ? 'text-cyanGlow bg-cyanGlow/10 border-cyanGlow/25'
+          : 'text-violetGlow bg-violetGlow/10 border-violetGlow/25';
+
+      projectModalContent.innerHTML = `
+        <div class="space-y-6 pr-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="font-mono text-[11px] px-3 py-1 rounded-full border ${badgeColor}">
+                ${project.categoryLabel}
+              </span>
+              <span class="font-mono text-xs text-zinc-400">${project.status}</span>
+            </div>
+            <h3 id="project-modal-title" class="font-serif text-2xl sm:text-3xl text-white leading-tight">
+              ${project.title}
+            </h3>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-white/[0.08]">
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-champagne mb-2">
+              System Architecture &amp; Methodology
+            </h4>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              ${project.architecture}
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-cyanGlow mb-3">
+              Key Outcomes &amp; Technical Highlights
+            </h4>
+            <ul class="space-y-2.5">
+              ${project.impact
+                .map(
+                  (point) => `
+                  <li class="flex items-start gap-2.5 text-sm text-zinc-300">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+                    <span>${point}</span>
+                  </li>
+                `
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${project.tags
+                .map(
+                  (tag) =>
+                    `<span class="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-white/[0.05] text-zinc-200 border border-white/10">${tag}</span>`
+                )
+                .join('')}
+            </div>
+            <button
+              onclick="closeProjectModal()"
+              class="px-4 py-2 rounded-xl font-mono text-xs bg-champagne text-obsidian font-semibold hover:bg-white transition-colors cursor-pointer"
+            >
+              Close Brief
+            </button>
+          </div>
+        </div>
+      `;
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // =========================================================
+    // 4. EXECUTIVE CV MODAL CONTROLS
+    // =========================================================
+    const resumeModal = document.getElementById('resume-modal');
+
+    function openResumeModal() {
+      resumeModal.classList.remove('hidden');
+      resumeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      resumeModal.classList.add('hidden');
+      resumeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) closeResumeModal();
+    });
+
+    // Close open modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!projectModal.classList.contains('hidden')) closeProjectModal();
+        if (!resumeModal.classList.contains('hidden')) closeResumeModal();
+      }
+    });
+
+    // =========================================================
+    // 5. CLIPBOARD COPY & TOAST NOTIFICATION
+    // =========================================================
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function copyEmail() {
+      const emailText = 'writetoc.pavithra@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copy-email-btn');
+      btn.textContent = 'Copied!';
+      showToast('Copied writetoc.pavithra@gmail.com');
+
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+      }, 2200);
+    }
+
+    // =========================================================
+    // 6. CONTACT FORM VALIDATION & DISPATCH
+    // =========================================================
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('sender-name');
+      const emailInput = document.getElementById('sender-email');
+      const topicInput = document.getElementById('inquiry-type');
+      const messageInput = document.getElementById('sender-message');
+
+      const errorName = document.getElementById('error-name');
+      const errorEmail = document.getElementById('error-email');
+      const errorMessage = document.getElementById('error-message');
+      const feedback = document.getElementById('form-feedback');
+
+      let isValid = true;
+
+      // Validate Name
+      if (nameInput.value.trim().length < 2) {
+        errorName.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorName.classList.add('hidden');
+      }
+
+      // Validate Email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        errorEmail.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorEmail.classList.add('hidden');
+      }
+
+      // Validate Message
+      if (messageInput.value.trim().length < 10) {
+        errorMessage.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorMessage.classList.add('hidden');
+      }
+
+      if (!isValid) return;
+
+      // Construct pre-filled mailto link and show instant confirmation
+      const subject = encodeURIComponent(`[Portfolio Connect] ${topicInput.value} — ${nameInput.value.trim()}`);
+      const body = encodeURIComponent(
+        `Hi Pavithra Cherukupally,\n\n${messageInput.value.trim()}\n\nBest regards,\n${nameInput.value.trim()}\n${emailInput.value.trim()}`
+      );
+
+      feedback.innerHTML = `
+        <strong>Message prepared for Pavithra Cherukupally!</strong> Launching your default mail client for
+        <span class="font-mono underline">writetoc.pavithra@gmail.com</span>.
+      `;
+      feedback.classList.remove('hidden');
+      showToast('Opening pre-filled email composer...');
+
+      window.location.href = `mailto:writetoc.pavithra@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // =========================================================
+    // 7. AMBIENT CURSOR SPOTLIGHT, SCROLL REVEAL & NAV TRACKING
+    // =========================================================
+    const spotlight = document.getElementById('cursor-spotlight');
+    window.addEventListener('mousemove', (e) => {
+      if (spotlight) {
+        spotlight.style.left = `${e.clientX}px`;
+        spotlight.style.top = `${e.clientY}px`;
+      }
+    });
+
+    // Navbar Glass Background on Scroll & Active Section Highlight
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add('bg-obsidian/85', 'backdrop-blur-xl', 'border-white/[0.08]');
+      } else {
+        navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-xl', 'border-white/[0.08]');
+      }
+
+      let currentSection = '';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('bg-white/10', 'text-champagne');
+        link.classList.add('text-zinc-400');
+        if (link.dataset.nav === currentSection) {
+          link.classList.add('bg-white/10', 'text-champagne');
+          link.classList.remove('text-zinc-400');
+        }
+      });
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Intersection Observer for Scroll Reveals
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
